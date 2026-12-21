@@ -11,12 +11,13 @@ const uint8_t RELAY_PIN = 2;
 const uint8_t LED_PIN = 13;              // on-board LED of the Nano
 const uint8_t RTC_ADDR = 0x68;
 
-const float LATITUDE  = 28.6139f;        // Delhi, + = north
-const float LONGITUDE = 77.2090f;        // + = east
+const float LATITUDE  = 28.6122615f;     // Aryabhatta Hostel, NSUT, + = north
+const float LONGITUDE = 77.0353486f;     // + = east
 const int   TZ_MINUTES = 330;            // IST = UTC + 5:30
 const float ZENITH = 96.0f;              // 96 = civil twilight, 90.833 = sunset/sunrise
-const int   ON_SHIFT_MIN  = -10;         // minutes: - = ON before dusk,  + = ON after dusk
-const int   OFF_SHIFT_MIN = 10;          // minutes: + = OFF after dawn,  - = OFF before dawn
+// Allowance in minutes, index = month (1..12, entry 0 unused): ON earlier and OFF later.
+//                               -  Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
+const uint8_t WX_BIAS_MIN[13] = { 0, 10,  5,  0,  0,  0,  0,  5,  5,  0,  0, 10, 10 };
 
 const bool  LIGHT_ON_IF_RTC_FAILS = false;  // true = street-light style fail-safe ON
 const uint8_t UPLOAD_DELAY_S = 12;       // compile -> first boot delay, added to PC time
@@ -183,8 +184,8 @@ void updateSchedule(const DateTime &t) {
   duskMin = eventMinute(doy, ylen, true);
   if (dawnMin < 180 || dawnMin > 600) dawnMin = 360;   // sanity fallback 06:00
   if (duskMin < 900 || duskMin > 1260) duskMin = 1080; // sanity fallback 18:00
-  dawnMin += OFF_SHIFT_MIN;                            // allowance
-  duskMin += ON_SHIFT_MIN;
+  dawnMin += WX_BIAS_MIN[t.month()];                   // dawnMin = OFF time from here on
+  duskMin -= WX_BIAS_MIN[t.month()];                   // duskMin = ON time from here on
   scheduleDay = day;
 }
 
@@ -308,7 +309,7 @@ void setup() {
   Serial.begin(9600);
   startBus();
   delay(100);                                          // let the DS1307 power up
-  Serial.println(F("\nTwilight 3.1 | Delhi IST | ? SET ON OFF AUTO"));
+  Serial.println(F("\nTwilight 3.2 | NSUT Delhi IST | ? SET ON OFF AUTO"));
   backup = checkBackup();
   if (backup == BACKUP_HELD) Serial.println(F("DS1307 memory intact at boot."));
   autoSetOnFirstBoot();
@@ -328,40 +329,3 @@ void loop() {
   pollRtc(ms);
   if (rtcStatus != oldStatus || relayOn != oldRelay || millis() - lastStatusMs >= STATUS_MS) printStatus();
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
