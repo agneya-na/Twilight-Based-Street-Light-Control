@@ -1,4 +1,4 @@
-#Twilight-Based Street Light Controller
+## Twilight-Based Street Light Controller
 
 An offline street-light controller that calculates local civil-twilight boundaries from the calendar date and configured geographical coordinates, then uses an RTC and relay interface to control a lamp.
 
