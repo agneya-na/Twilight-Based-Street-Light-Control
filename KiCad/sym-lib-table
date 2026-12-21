@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Twilight")(type "KiCad")(uri "${KIPRJMOD}/Twilight.kicad_sym")(options "")(descr "Twilight relay"))
+)
