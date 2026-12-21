@@ -2,8 +2,6 @@
 
 An offline street-light controller that calculates local civil-twilight boundaries from the calendar date and configured geographical coordinates, then uses an RTC and relay interface to control a lamp.
 
-> **Project status:** This README distinguishes the documented circuit design and software method from hardware behaviour that has not yet been validated. The supplied project report leaves several assembly, wiring, firmware and test details unconfirmed; they are identified below rather than presented as completed results.
-
 ## 1. Project Overview
 
 Conventional automatic street-lighting systems often use ambient-light sensors or fixed schedules. An ambient-light sensor can respond to nearby light sources and local environmental conditions. A fixed schedule does not automatically follow seasonal changes in day length.
