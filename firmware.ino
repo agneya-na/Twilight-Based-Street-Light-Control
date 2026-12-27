@@ -11,8 +11,8 @@ const uint8_t RELAY_PIN = 2;
 const uint8_t LED_PIN = 13;              // on-board LED of the Nano
 const uint8_t RTC_ADDR = 0x68;
 
-const float LATITUDE  = 28.6122615f;     // Aryabhatta Hostel, NSUT, + = north
-const float LONGITUDE = 77.0353486f;     // + = east
+const float LATITUDE  = 28.6139f;        // New Delhi, change to your site, + = north
+const float LONGITUDE = 77.2090f;        // + = east
 const int   TZ_MINUTES = 330;            // IST = UTC + 5:30
 const float ZENITH = 96.0f;              // 96 = civil twilight, 90.833 = sunset/sunrise
 // Allowance in minutes, index = month (1..12, entry 0 unused): ON earlier and OFF later.
